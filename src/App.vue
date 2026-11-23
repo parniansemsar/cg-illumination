@@ -1,4 +1,6 @@
-<script setup>
+// testing 00
+
+<script setup> 
 import { reactive, onMounted } from 'vue';
 
 import { Engine } from '@babylonjs/core/Engines/engine';
