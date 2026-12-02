@@ -19,7 +19,10 @@ out vec4 FragColor;
 
 void main() {
     vec3 model_color = mat_color * texture(mat_texture, model_uv).rgb;
+
+    // Parnian: I = Ia*Ka + Ip*Kd*(N.L) + Ip*Ks*(R.V)^n
+    vec3 color = (ambient * model_color) + (diffuse_illum* model_color) + (specular_illum * mat_specular);
     
     // Color
-    FragColor = vec4(model_color, 1.0);
+    FragColor = vec4(color, 1.0);
 }
