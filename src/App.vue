@@ -110,8 +110,12 @@ function updateHeightScale(event) {
 }
 
 function selectLightIdx(event) {
-    let light_idx = parseInt(event.target.value.substring(5));
+    const light_idx = parseInt(event.target.value.substring(5), 10);
+
     data.renderer.setActiveLight(light_idx);
+
+    // send subsequent keyboard input to the canvas
+    document.getElementById('renderCanvas').focus();
 }
 
 onMounted(() => {
@@ -191,11 +195,11 @@ onMounted(() => {
         <input id="heightScale" type="range" value="10" min="1" max="50" style="width: 8rem;" @input="updateHeightScale" />
         <label class="spaceRight" style="margin-left: 0.5rem;">{{ data.height_scale.toFixed(1) }}</label>
         <label for="lightIdx">Light: </label>
-        <select v-if="data.renderer !== null" id="lightIdx" @change="selectLightIdx">
+        <select v-if="data.renderer !== null" id="lightIdx":value="'light' + data.renderer.active_light" @change="selectLightIdx">
             <option v-for="i in data.renderer.scenes[data.renderer.active_scene].lights.length" :value="'light' + (i - 1)">Light {{ i - 1 }}</option>
         </select>
     </div>
-    <canvas id="renderCanvas" touch-action="none"></canvas>
+    <canvas id="renderCanvas" tabindex="0" touch-action="none"></canvas>
 </template>
 
 <style scoped>
