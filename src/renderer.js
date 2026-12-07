@@ -406,6 +406,42 @@ class Renderer {
             current_scene.models.push(crystal);
         });
 
+
+        // a satellite floating in space, with shiny solar panels
+        // a flat panel face has only 4 corner vertices, so Gouraud misses the highlight in
+        // the middle of it, while Phong (per pixel) shows it
+        let satellite = CreateBox('satellite', {width: 0.5, height: 0.5, depth: 0.7}, scene);
+        satellite.position = new Vector3(3.4, 5.2, 2.0);
+        satellite.scaling = new Vector3(0.75, 0.75, 0.75);
+        satellite.rotation = new Vector3(0.23, -0.46, 0.15);   // turned so light0 reflects toward the camera
+        satellite.metadata = {
+            mat_color: new Color3(0.85, 0.65, 0.25),           // gold foil body
+            mat_texture: white_texture,
+            mat_specular: new Color3(1.0, 0.9, 0.6),
+            mat_shininess: 32,
+            texture_scale: new Vector2(1.0, 1.0)
+        }
+        satellite.material = materials['illum_' + this.shading_alg];
+        current_scene.models.push(satellite);
+
+        // two solar panel wings, attached to the body (they move and turn with it)
+        [-1.0, 1.0].forEach((side, i) => {
+            let wing = CreateBox('wing' + i, {width: 1.4, height: 0.6, depth: 0.04}, scene);
+            wing.parent = satellite;
+            wing.position = new Vector3(side * 0.95, 0.0, 0.0);
+            wing.metadata = {
+                mat_color: new Color3(0.05, 0.10, 0.30),       // deep blue solar cells
+                mat_texture: white_texture,
+                mat_specular: new Color3(1.0, 1.0, 1.0),
+                mat_shininess: 300,                            // very shiny = small, sharp highlight
+                texture_scale: new Vector2(1.0, 1.0)
+            }
+            wing.material = materials['illum_' + this.shading_alg];
+            current_scene.models.push(wing);
+        });
+
+
+
         // orbit: both stars go around the center of mass 
         // the small star is lighter, so its orbit is bigger
         let center = new Vector3(0.0, 4.0, 0.0);
